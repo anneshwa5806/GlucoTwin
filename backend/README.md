@@ -82,3 +82,11 @@ pytest tests/test_prediction_and_explanation.py -v
 pytest tests/test_data_quality.py -v
 pytest tests/test_multilingual_intake.py -v
 ```
+
+---
+
+## 👥 Team BioMatrix
+- **Sumit Sill**: Team Leader & Full Stack Developer
+- **Anneshwa Das**: AI / ML Developer
+- **Institution**: Heritage Institute of Technology, Kolkata
+

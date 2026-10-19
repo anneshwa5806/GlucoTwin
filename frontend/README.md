@@ -61,3 +61,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `/patient/home`: Patient Portal with daily glucose status & diet/activity logging
 - `/language`: Multilingual Voice Intake with Sarvam AI Indic Speech-to-Text
 - `/demo`: Guided Interactive Demo Experience
+
+---
+
+## 👥 Team BioMatrix
+- **Sumit Sill**: Team Leader & Full Stack Developer
+- **Anneshwa Das**: AI / ML Developer
+- **Institution**: Heritage Institute of Technology, Kolkata
+

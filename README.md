@@ -18,6 +18,7 @@
 - [Key Capabilities](#-key-capabilities)
 - [System Architecture](#-system-architecture)
 - [Tech Stack](#-tech-stack)
+- [Team BioMatrix](#-team-biomatrix)
 - [Prerequisites](#-prerequisites)
 - [Getting Started](#-getting-started)
   - [1. Backend Setup (FastAPI & ML Engine)](#1-backend-setup-fastapi--ml-engine)
@@ -140,6 +141,19 @@ graph TD
 - **Primary LLM**: [Groq Cloud](https://groq.com) running `llama-3.3-70b-versatile` (ultra low-latency clinical synthesis)
 - **Secondary / Fallback LLM**: [Google Gemini 2.5 Flash](https://ai.google.dev/) via `langchain-google-genai`
 - **Speech & Indic Translation**: [Sarvam AI](https://sarvam.ai) (Regional voice-to-text intake & transliteration)
+
+---
+
+## 👥 Team BioMatrix
+
+Developed with ❤️ by **Team BioMatrix** from **Heritage Institute of Technology, Kolkata**:
+
+| Member | Role | Key Contributions |
+| :--- | :--- | :--- |
+| **Sumit Sill** | **Team Leader & Full Stack Developer** | Project Architecture, Full-Stack Engineering (Next.js 16 & FastAPI), Real-Time Telemetry Streaming, Multi-Agent Orchestration |
+| **Anneshwa Das** | **AI / ML Developer** | Machine Learning Pipelines, XGBoost Risk Classification, SHAP Explainability Engine, Multilingual Intake Agent |
+
+- 🎓 **Institution**: **Heritage Institute of Technology, Kolkata**
 
 ---
 
