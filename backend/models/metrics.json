@@ -1,0 +1,200 @@
+{
+  "model_name": "XGBoost Elevated Glucose Risk Classifier",
+  "model_version": "v2.0.0-prod",
+  "target": "Future glucose > 180 mg/dL within 120 minutes (binary yt = 1)",
+  "horizon_minutes": 120,
+  "split_strategy": "Patient-wise chronological holdout (prospective temporal test split 75/25)",
+  "train_samples": 405,
+  "test_samples": 135,
+  "test_prevalence": 0.237,
+  "baseline_roc_auc": 0.9948,
+  "baseline_pr_auc": 0.9844,
+  "baseline_brier_score": 0.0456,
+  "xgb_roc_auc": 0.9857,
+  "xgb_pr_auc": 0.9584,
+  "xgb_brier_score": 0.0449,
+  "xgb_precision": 0.8529,
+  "xgb_recall": 0.9062,
+  "xgb_f1": 0.8788,
+  "false_alert_rate": 0.0485,
+  "confusion_matrix": {
+    "true_negatives": 98,
+    "false_positives": 5,
+    "false_negatives": 3,
+    "true_positives": 29
+  },
+  "calibration_curve": [
+    {
+      "predicted": 0.009,
+      "observed": 0.01
+    },
+    {
+      "predicted": 0.329,
+      "observed": 0.5
+    },
+    {
+      "predicted": 0.509,
+      "observed": 1.0
+    },
+    {
+      "predicted": 0.728,
+      "observed": 0.333
+    },
+    {
+      "predicted": 0.962,
+      "observed": 0.9
+    }
+  ],
+  "feature_importances": [
+    {
+      "feature": "icmr_prior_prevalence",
+      "importance": 0.5433
+    },
+    {
+      "feature": "baseline_bmi",
+      "importance": 0.1828
+    },
+    {
+      "feature": "time_above_140_60m",
+      "importance": 0.077
+    },
+    {
+      "feature": "baseline_hba1c",
+      "importance": 0.0643
+    },
+    {
+      "feature": "hr_mean_60",
+      "importance": 0.0452
+    },
+    {
+      "feature": "steps_sum_60",
+      "importance": 0.0163
+    },
+    {
+      "feature": "glucose_delta_60",
+      "importance": 0.0099
+    },
+    {
+      "feature": "hr_current",
+      "importance": 0.0081
+    },
+    {
+      "feature": "glucose_mean_60",
+      "importance": 0.0077
+    },
+    {
+      "feature": "glucose_current",
+      "importance": 0.0072
+    },
+    {
+      "feature": "glucose_delta_30",
+      "importance": 0.0066
+    },
+    {
+      "feature": "glucose_mean_30",
+      "importance": 0.0049
+    },
+    {
+      "feature": "postprandial_flux_estimate",
+      "importance": 0.0048
+    },
+    {
+      "feature": "glucose_max_60",
+      "importance": 0.0047
+    },
+    {
+      "feature": "glucose_min_60",
+      "importance": 0.0042
+    },
+    {
+      "feature": "glucose_slope_15",
+      "importance": 0.0027
+    },
+    {
+      "feature": "glucose_delta_15",
+      "importance": 0.0027
+    },
+    {
+      "feature": "time_since_last_meal_min",
+      "importance": 0.0017
+    },
+    {
+      "feature": "glucose_slope_30",
+      "importance": 0.0013
+    },
+    {
+      "feature": "glucose_std_30",
+      "importance": 0.0013
+    },
+    {
+      "feature": "glucose_std_60",
+      "importance": 0.0012
+    },
+    {
+      "feature": "last_meal_carbs",
+      "importance": 0.0011
+    },
+    {
+      "feature": "glucose_range_60",
+      "importance": 0.001
+    },
+    {
+      "feature": "sensor_freshness_min",
+      "importance": 0.0
+    },
+    {
+      "feature": "hr_is_missing",
+      "importance": 0.0
+    },
+    {
+      "feature": "steps_is_missing",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_t2d",
+      "importance": 0.0
+    },
+    {
+      "feature": "has_hypertension",
+      "importance": 0.0
+    },
+    {
+      "feature": "patient_age",
+      "importance": 0.0
+    },
+    {
+      "feature": "baseline_egfr",
+      "importance": 0.0
+    },
+    {
+      "feature": "asian_bmi_elevated",
+      "importance": 0.0
+    },
+    {
+      "feature": "time_above_180_60m",
+      "importance": 0.0
+    },
+    {
+      "feature": "glucose_recent_peak_60m",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_urban",
+      "importance": 0.0
+    },
+    {
+      "feature": "cgm_gap_detected",
+      "importance": 0.0
+    },
+    {
+      "feature": "cgm_reading_count_60m",
+      "importance": 0.0
+    }
+  ],
+  "limitations": [
+    "Trained on synthetic physiological streams reflecting OhioT1DM / UVA-Padova circadian dynamics.",
+    "Missing wearable or sensor data triggers explicit missingness flags and requires clinical verification.",
+    "Predictions are statistical risk probabilities over a 120-minute window; not autonomous insulin dosing instructions."
+  ],
+  "provenance_note": "Evaluated on temporal test split with strict time-ordered causality and zero lookahead leakage."
+}

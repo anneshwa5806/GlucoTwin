@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --gt-bg: #F5F8FC;
+  --gt-surface: #FFFFFF;
+  --gt-surface-subtle: #EEF3F9;
+  --gt-navy: #0D1726;
+  --gt-navy-card: #132034;
+  --gt-navy-border: #1E2D44;
+  --gt-teal: #17BFA0;
+  --gt-teal-dark: #0EA88B;
+  --gt-teal-light: #E6F8F5;
+  --gt-amber: #F2B84B;
+  --gt-amber-light: #FEF7EA;
+  --gt-coral: #E46B73;
+  --gt-coral-light: #FDF1F2;
+  --gt-border: #E2E8F0;
+  --gt-border-subtle: #E8EEF5;
+}
+
+body {
+  background-color: var(--gt-bg);
+  color: #0F172A;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Clinical White Card */
+.clinical-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px -2px rgba(13, 23, 38, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clinical-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px -4px rgba(13, 23, 38, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Midnight Navy Dark Surface */
+.navy-surface {
+  background: #0D1726;
+  color: #F8FAFC;
+  border: 1px solid #1E2D44;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -15px rgba(13, 23, 38, 0.4);
+}
+
+.navy-card {
+  background: #132034;
+  border: 1px solid #1E2D44;
+  border-radius: 12px;
+}
+
+/* Badges */
+.badge-teal {
+  background: #E6F8F5;
+  color: #0D826C;
+  border: 1px solid #B0EADF;
+}
+
+.badge-amber {
+  background: #FEF7EA;
+  color: #B47814;
+  border: 1px solid #F8DFAC;
+}
+
+.badge-coral {
+  background: #FDF1F2;
+  color: #C03741;
+  border: 1px solid #F5B8BC;
+}
+
+/* Pulse animation for live digital twin */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.pulse-live-teal {
+  animation: pulse-subtle 2.5s infinite ease-in-out;
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+.ping-indicator {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Shimmer grid line background */
+.bg-grid-subtle {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(13, 23, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 23, 38, 0.04) 1px, transparent 1px);
+}
+
+.bg-grid-dark {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
